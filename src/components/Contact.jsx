@@ -189,16 +189,16 @@ export default function Contact() {
         }
       `}</style>
 
-      <div className="mx-auto max-w-[1400px] px-6 pb-20 pt-24 md:px-12 lg:px-20 lg:pb-28">
+      <div className="mx-auto max-w-[1400px] px-6 pb-20 pt-16 md:px-12 lg:px-20 lg:pb-28">
         {/* Section Heading */}
         <Reveal className="mb-16 text-center lg:mb-20">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#7796A3]">
             Proposal Form
           </p>
 
-          <h2 className="font-['Montserrat'] text-3xl font-semibold text-[#38271F] sm:text-4xl md:text-5xl">
+          <h2 className="font-['Montserrat'] text-[clamp(1.3rem,6.4vw,2.25rem)] font-semibold leading-[1.15] text-[#38271F] lg:text-5xl lg:leading-[1]">
             Submit Your Idea
-            <span className="mt-2 block italic text-[#7796A3]">
+            <span className="mt-1 block italic text-[#7796A3] lg:mt-2">
               Let's Build Something Great.
             </span>
           </h2>

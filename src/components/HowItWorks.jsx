@@ -144,10 +144,10 @@ export default function HowItWorks() {
             THE PROCESS
           </p>
 
-          <h2 className="font-['Montserrat'] text-4xl font-semibold text-[#38271F] md:text-5xl">
+          <h2 className="font-['Montserrat'] text-[clamp(1.3rem,6.4vw,2.25rem)] font-semibold leading-[1.15] text-[#38271F] lg:text-5xl lg:leading-[1]">
             From Big Ideas to
-            <span className="italic text-[#7796A3]">
-              {" "}Bigger Possibilities.
+            <span className="mt-1 block italic text-[#7796A3] lg:mt-2">
+              Bigger Possibilities.
             </span>
           </h2>
 

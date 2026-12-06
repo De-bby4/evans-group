@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { ArrowRight, ArrowDown } from "lucide-react";
 
@@ -41,7 +40,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-dvh flex-col justify-end overflow-hidden bg-[#38271F] md:flex-row md:items-center md:justify-start"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#38271F] md:min-h-[640px] md:h-[min(100svh,840px)] md:flex-row md:items-center md:justify-start"
     >
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -63,30 +62,28 @@ export default function Hero() {
         className="absolute inset-0 md:hidden"
         style={{
           backgroundImage:
-            "linear-gradient(to top, rgba(10,14,18,0.9) 0%, rgba(10,14,18,0.25) 100%)",
+            "linear-gradient(to top, rgba(10,14,18,0.92) 0%, rgba(10,14,18,0.25) 100%)",
         }}
       />
 
-      <div className="relative mx-auto w-full max-w-[1500px] px-6 pb-20 md:flex-1 md:px-12 md:py-20 lg:px-20">
-        <div className="max-w-5xl lg:max-w-full">
-          <h1 className="font-['Montserrat'] text-[clamp(1.85rem,8.2vw,2.35rem)] font-extrabold leading-[1.08] tracking-tight whitespace-nowrap text-white md:text-5xl md:whitespace-normal lg:text-[69px]">
-            BIG IDEAS.
-            <br />
-            BIG POSSIBILITIES.
-            <br />
-            <span className="block whitespace-normal text-[#A9C5D0] md:inline">
+      <div className="relative mx-auto flex w-full max-w-[1500px] flex-col justify-end px-5 pb-12 pt-28 sm:px-6 sm:pb-16 md:justify-center md:px-12 md:pb-12 md:pt-24 lg:px-20">
+        <div className="w-full">
+          <h1 className="font-['Montserrat'] text-[clamp(1.95rem,8.5vw,2.55rem)] font-extrabold leading-[1.06] tracking-tight text-white md:text-5xl lg:text-[69px]">
+            <span className="block whitespace-nowrap">BIG IDEAS.</span>
+            <span className="block whitespace-nowrap">BIG POSSIBILITIES.</span>
+            <span className="block text-[#A9C5D0]">
               {text}
               <span className="ml-1 inline-block h-[0.85em] w-[2px] translate-y-1 animate-pulse bg-[#A9C5D0]" />
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-[1.5] text-white/85 md:max-w-3xl md:text-lg md:leading-8">
+          <p className="mt-4 w-full text-[15px] leading-[1.6] text-white/85 sm:mt-5 sm:text-base md:max-w-3xl md:text-lg md:leading-8">
             Every great business starts with an idea. Evans Group helps
             promising entrepreneurs explore opportunities for strategic
             funding and meaningful business partnerships.
           </p>
 
-          <div className="mt-5 flex flex-col gap-3 md:mt-7 md:flex-row md:flex-wrap md:gap-4">
+          <div className="mt-6 flex w-full flex-col gap-3 md:mt-7 md:w-auto md:flex-row md:flex-wrap md:gap-4">
             <a
               href="#contact"
               className="inline-flex h-[50px] w-full items-center justify-center gap-3 rounded-full bg-[#7796A3] px-7 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#38271F] md:h-auto md:w-auto md:py-4"

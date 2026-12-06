@@ -188,7 +188,7 @@ export default function About() {
       <div className="relative mx-auto hidden aspect-[16/9] max-h-[760px] w-full max-w-[1360px] lg:block">
         {/* Centered Editorial Copy */}
         <div className="relative z-10 mx-auto flex w-full max-w-[900px] flex-col items-center px-6 pt-14 text-center xl:pt-16">
-          <Reveal className="mb-5 flex items-center justify-center gap-3.5">
+          <Reveal className="mb-4 flex items-center justify-center gap-3.5">
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A9C5D0]/80">
               About Evans Group
             </span>
@@ -330,23 +330,25 @@ export default function About() {
       </div>
 
       {/* ================= MOBILE & TABLET ================= */}
-      <div className="flex min-h-[100svh] flex-col justify-between px-6 pb-0 pt-24 md:px-12 lg:hidden">
+      <div className="flex min-h-[100svh] flex-col justify-between px-6 pb-0 pt-16 md:px-12 lg:hidden">
         <div>
-          <Reveal className="mb-5 flex items-center justify-center gap-3.5">
+          <Reveal className="mb-4 flex items-center justify-center gap-3.5">
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A9C5D0]/80">
               About Evans Group
             </span>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h2 className="text-center font-['Montserrat'] text-4xl font-semibold text-white">
-              Backing Bold Ideas.
-              <span className="mt-2 block italic text-[#8CA6B3]">
+            <h2 className="text-center font-['Montserrat'] text-[clamp(1.3rem,6.4vw,2.25rem)] font-semibold leading-[1.15] text-white">
+              <span className="block whitespace-nowrap">
+                Backing Bold Ideas.
+              </span>
+              <span className="mt-1 block whitespace-nowrap italic text-[#8CA6B3]">
                 Building Bigger Futures.
               </span>
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl leading-7 text-white/65">
+            <p className="mx-auto mt-3 max-w-2xl leading-7 text-white/65">
               A great idea deserves the opportunity to grow. Evans Group
               connects innovative thinkers with financial investment and
               strategic partnerships.
