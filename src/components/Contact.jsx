@@ -147,7 +147,22 @@ export default function Contact() {
   const [submitError, setSubmitError] = useState("");
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    if (name === "funding") {
+      // Keep digits only, then add thousands separators as the user types.
+      const digitsOnly = value.replace(/\D/g, "");
+      const formattedAmount = digitsOnly
+        ? new Intl.NumberFormat("en-NG", { maximumFractionDigits: 0 }).format(
+            Number(digitsOnly)
+          )
+        : "";
+
+      setForm((prev) => ({ ...prev, funding: formattedAmount }));
+      return;
+    }
+
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
@@ -574,16 +589,23 @@ export default function Contact() {
                         <label htmlFor="funding" className={labelStyle}>
                           Estimated Funding *
                         </label>
-                        <input
-                          id="funding"
-                          type="text"
-                          name="funding"
-                          placeholder="e.g. ₦5M or $10,000"
-                          value={form.funding}
-                          onChange={handleChange}
-                          required
-                          className={fieldStyle}
-                        />
+                        <div className="relative">
+                          <span className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-sm text-[#8A7C71]">
+                            ₦
+                          </span>
+                          <input
+                            id="funding"
+                            type="text"
+                            inputMode="numeric"
+                            pattern="[0-9,]*"
+                            name="funding"
+                            placeholder="Enter amount"
+                            value={form.funding}
+                            onChange={handleChange}
+                            required
+                            className={`${fieldStyle} pl-6`}
+                          />
+                        </div>
                       </div>
                     </div>
 
