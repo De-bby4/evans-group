@@ -17,7 +17,8 @@ const steps = [
     description: "Share your business idea, vision and goals.",
     detail:
       "Tell us what you are building, who it serves and where you want to take it.",
-    image: "",
+    image:
+      "https://images.unsplash.com/photo-1579389083078-4e7018379f7e?q=85&w=800&auto=format&fit=crop",
     icon: Lightbulb,
   },
   {
@@ -25,7 +26,8 @@ const steps = [
     title: "Idea Assessment",
     description: "Your proposal is reviewed for potential and feasibility.",
     detail: "We look at the market, the model and the team behind the idea.",
-    image: "",
+    image:
+      "https://images.unsplash.com/photo-1565688534245-05d6b5be184a?q=85&w=800&auto=format&fit=crop",
     icon: FileSearch,
   },
   {
@@ -33,7 +35,8 @@ const steps = [
     title: "Funding Discussion",
     description: "Explore possible investment opportunities together.",
     detail: "We align on structure, expectations and what support looks like.",
-    image: "",
+    image:
+      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=85&w=800&auto=format&fit=crop",
     icon: Handshake,
   },
   {
@@ -42,7 +45,8 @@ const steps = [
     description: "Agree on the terms and structure of the partnership.",
     detail:
       "Terms are documented clearly so both sides move forward with confidence.",
-    image: "",
+    image:
+      "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=85&w=800&auto=format&fit=crop",
     icon: ChartNoAxesCombined,
   },
 ];
@@ -136,22 +140,22 @@ export default function HowItWorks() {
   return (
     <section
       id="process"
-      className="bg-[#EEEAE2] px-6 py-16 md:px-12 lg:px-20"
+      className="bg-[#38271F] px-6 py-16 md:px-12 lg:px-20"
     >
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="text-center">
-          <p className="mb-4 text-xs font-bold tracking-[0.3em] text-[#7796A3]">
+          <p className="mb-4 text-xs font-bold tracking-[0.3em] text-[#A9C5D0]">
             THE PROCESS
           </p>
 
-          <h2 className="font-['Montserrat'] text-[clamp(1.3rem,6.4vw,2.25rem)] font-semibold leading-[1.15] text-[#38271F] lg:text-5xl lg:leading-[1]">
+          <h2 className="font-['Montserrat'] text-[clamp(1.3rem,6.4vw,2.25rem)] font-semibold leading-[1.15] text-white lg:text-5xl lg:leading-[1]">
             From Big Ideas to
-            <span className="mt-1 block italic text-[#7796A3] lg:mt-2">
+            <span className="mt-1 block italic text-[#A9C5D0] lg:mt-2">
               Bigger Possibilities.
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#74685F]">
+          <p className="mx-auto mt-5 max-w-2xl leading-7 text-white/80">
             Every meaningful partnership begins with a simple process.
             Here's how an idea can move towards an investment opportunity.
           </p>
@@ -238,16 +242,16 @@ export default function HowItWorks() {
                   aria-label={`View step ${step.number}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     index === activeIndex
-                      ? "w-7 bg-[#38271F]"
-                      : "w-1.5 bg-[#C9C0B3]"
+                      ? "w-7 bg-[#A9C5D0]"
+                      : "w-1.5 bg-white/30"
                   }`}
                 />
               ))}
             </div>
 
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#74685F]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70">
               Swipe
-              <ArrowRight size={13} className="text-[#7796A3]" />
+              <ArrowRight size={13} className="text-[#A9C5D0]" />
             </span>
           </div>
         </Reveal>

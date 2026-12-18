@@ -1,4 +1,3 @@
-
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 
@@ -12,17 +11,15 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0F1318] px-6 py-16 text-white md:px-12 lg:px-20">
+    <footer className="relative z-10 -mt-[2px] bg-[#38271F] px-6 py-16 text-white md:px-12 lg:px-20">
       <div className="mx-auto max-w-[1400px]">
-
         <div className="grid gap-12 border-b border-white/20 pb-12 md:grid-cols-2 lg:grid-cols-3">
-
           <Reveal>
             <a href="#home" className="font-serif text-3xl font-bold">
               EVANS <span className="text-[#A9C5D0]">GROUP.</span>
             </a>
 
-            <p className="mt-5 max-w-xs text-sm leading-7 text-[#B8BEC5]">
+            <p className="mt-5 max-w-xs text-sm leading-7 text-white/75">
               Exploring promising ideas, investment opportunities and
               meaningful business partnerships.
             </p>
@@ -40,7 +37,7 @@ export default function Footer() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-sm text-[#B8BEC5] transition-colors hover:text-[#A9C5D0]"
+                  className="text-sm text-white/75 transition-colors hover:text-[#A9C5D0]"
                 >
                   {link.name}
                 </a>
@@ -51,7 +48,7 @@ export default function Footer() {
           <Reveal delay={0.16}>
             <h3 className="mb-6 font-semibold">Let's Connect</h3>
 
-            <p className="text-sm leading-7 text-[#B8BEC5]">
+            <p className="text-sm leading-7 text-white/75">
               Have an idea worth exploring? Take the first step and
               introduce your business proposal.
             </p>
@@ -63,16 +60,14 @@ export default function Footer() {
               Get in Touch <ArrowUpRight size={17} />
             </a>
           </Reveal>
-
         </div>
 
         <Reveal>
-          <div className="flex flex-col justify-between gap-4 pt-8 text-xs text-[#B8BEC5] sm:flex-row">
+          <div className="flex flex-col justify-between gap-4 pt-8 text-xs text-white/75 sm:flex-row">
             <p>© {new Date().getFullYear()} Evans Group. All Rights Reserved.</p>
             <p className="italic">Turning Ideas Into Impact.</p>
           </div>
         </Reveal>
-
       </div>
     </footer>
   );

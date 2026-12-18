@@ -143,35 +143,79 @@ export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
   const [refNumber, setRefNumber] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const newRef = generateRefNumber();
-    setRefNumber(newRef);
 
-    // Pass this payload to EmailJS, Formspree, Web3Forms, or your backend
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    const newRef = generateRefNumber();
+
     const emailPayload = {
-      subject: `New Proposal [${newRef}] — ${form.businessName}`,
-      referenceNumber: newRef,
       ...form,
+      referenceNumber: newRef,
+      _subject: `New Proposal [${newRef}] — ${form.businessName}`,
+      _replyto: form.email,
     };
 
-    console.log("Email payload:", emailPayload);
-    setSubmitted(true);
+    try {
+      const response = await fetch("https://formspree.io/f/xeaklrdj", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(emailPayload),
+      });
+
+      let result = {};
+      try {
+        result = await response.json();
+      } catch {
+        // Keep the generic error message if the response isn't JSON.
+      }
+
+      if (!response.ok) {
+        const message = result.errors
+          ?.map((error) => error.message)
+          .filter(Boolean)
+          .join(", ");
+
+        throw new Error(
+          message || "Your proposal could not be submitted. Please try again."
+        );
+      }
+
+      setRefNumber(newRef);
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(
+        error.message || "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setForm(initialForm);
     setRefNumber("");
     setSubmitted(false);
+    setSubmitError("");
+    setIsSubmitting(false);
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#EEEAE2]">
+    <section id="contact" className="relative overflow-hidden bg-[#0F1318]">
       <style>{`
         @keyframes egStampIn {
           0% {
@@ -192,18 +236,18 @@ export default function Contact() {
       <div className="mx-auto max-w-[1400px] px-6 pb-20 pt-16 md:px-12 lg:px-20 lg:pb-28">
         {/* Section Heading */}
         <Reveal className="mb-16 text-center lg:mb-20">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#7796A3]">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#A9C5D0]">
             Proposal Form
           </p>
 
-          <h2 className="font-['Montserrat'] text-[clamp(1.3rem,6.4vw,2.25rem)] font-semibold leading-[1.15] text-[#38271F] lg:text-5xl lg:leading-[1]">
+          <h2 className="font-['Montserrat'] text-[clamp(1.3rem,6.4vw,2.25rem)] font-semibold leading-[1.15] text-white lg:text-5xl lg:leading-[1]">
             Submit Your Idea
-            <span className="mt-1 block italic text-[#7796A3] lg:mt-2">
+            <span className="mt-1 block italic text-[#A9C5D0] lg:mt-2">
               Let's Build Something Great.
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#74685F] sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#C4C0BA] sm:text-base">
             Have a promising business idea? Share your proposal with Evans Group
             and explore opportunities for funding and strategic partnerships.
           </p>
@@ -212,19 +256,19 @@ export default function Contact() {
         <div className="grid items-start gap-16 lg:grid-cols-12 lg:gap-20">
           {/* ================= LEFT: EDITORIAL DIRECTORY ================= */}
           <Reveal className="lg:col-span-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7796A3]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A9C5D0]">
               Direct Enquiries
             </p>
-            <h3 className="mt-3 font-['Montserrat'] text-2xl font-semibold leading-snug text-[#38271F]">
+            <h3 className="mt-3 font-['Montserrat'] text-2xl font-semibold leading-snug text-white">
               Prefer to speak with us directly?
             </h3>
-            <p className="mt-3 max-w-md text-sm leading-7 text-[#74685F]">
+            <p className="mt-3 max-w-md text-sm leading-7 text-[#C4C0BA]">
               For questions about our review process, investment criteria, or
               strategic partnerships, reach our team below.
             </p>
 
             {/* Hairline-Separated Contact Rows */}
-            <div className="mt-10 border-t border-[#38271F]/15">
+            <div className="mt-10 border-t border-white/15">
               {contactItems.map((item) => {
                 const Wrapper = item.href ? "a" : "div";
                 return (
@@ -234,17 +278,17 @@ export default function Contact() {
                     {...(item.href && item.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="group flex items-baseline justify-between gap-4 border-b border-[#38271F]/15 py-5 transition-colors"
+                    className="group flex items-baseline justify-between gap-4 border-b border-white/15 py-5 transition-colors"
                   >
                     <div className="flex items-baseline gap-5">
-                      <span className="font-['Montserrat'] text-xs font-medium text-[#7796A3]">
+                      <span className="font-['Montserrat'] text-xs font-medium text-[#A9C5D0]">
                         {item.index}
                       </span>
                       <div>
-                        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8A7C71]">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
                           {item.label}
                         </span>
-                        <span className="mt-1 block font-['Montserrat'] text-[15px] font-medium text-[#38271F] transition-colors group-hover:text-[#7796A3]">
+                        <span className="mt-1 block font-['Montserrat'] text-[15px] font-medium text-white transition-colors group-hover:text-[#A9C5D0]">
                           {item.value}
                         </span>
                       </div>
@@ -253,7 +297,7 @@ export default function Contact() {
                     {item.href && (
                       <ArrowUpRight
                         size={17}
-                        className="shrink-0 text-[#8A7C71] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#38271F]"
+                        className="shrink-0 text-white/50 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#A9C5D0]"
                       />
                     )}
                   </Wrapper>
@@ -261,7 +305,7 @@ export default function Contact() {
               })}
             </div>
 
-            <p className="mt-8 text-xs italic leading-6 text-[#8A7C71]">
+            <p className="mt-8 text-xs italic leading-6 text-white/50">
               All submitted proposals are treated as strictly confidential. Our
               team typically responds within 5–7 business days.
             </p>
@@ -576,14 +620,25 @@ export default function Contact() {
                       />
                     </div>
 
+                    {/* Submission Error */}
+                    {submitError && (
+                      <p
+                        role="alert"
+                        className="text-sm leading-6 text-red-700"
+                      >
+                        {submitError}
+                      </p>
+                    )}
+
                     {/* Submit Button */}
                     <div className="flex justify-end pt-2">
                       <button
                         type="submit"
-                        className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#38271F] px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#7796A3] sm:w-auto"
+                        disabled={isSubmitting}
+                        className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#38271F] px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#7796A3] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                       >
-                        Submit Proposal
-                        <ArrowUpRight size={17} />
+                        {isSubmitting ? "Submitting..." : "Submit Proposal"}
+                        {!isSubmitting && <ArrowUpRight size={17} />}
                       </button>
                     </div>
                   </form>
@@ -593,20 +648,6 @@ export default function Contact() {
           </Reveal>
         </div>
       </div>
-
-      {/* Bottom Wave Divider */}
-      <svg
-        data-wave-divider
-        aria-hidden="true"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        className="block h-[70px] w-full sm:h-[90px] lg:h-[110px]"
-      >
-        <path
-          d="M0,120 L0,48 C180,96 420,104 720,64 C1020,24 1260,40 1440,72 L1440,120 Z"
-          fill="#0F1318"
-        />
-      </svg>
     </section>
   );
 }

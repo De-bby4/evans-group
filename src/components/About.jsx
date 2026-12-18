@@ -189,7 +189,7 @@ export default function About() {
         {/* Centered Editorial Copy */}
         <div className="relative z-10 mx-auto flex w-full max-w-[900px] flex-col items-center px-6 pt-14 text-center xl:pt-16">
           <Reveal className="mb-4 flex items-center justify-center gap-3.5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A9C5D0]/80">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A9C5D0]">
               About Evans Group
             </span>
           </Reveal>
@@ -199,12 +199,12 @@ export default function About() {
               <span className="block whitespace-nowrap">
                 Backing Bold Ideas.
               </span>
-              <span className="mt-2 block whitespace-nowrap italic text-[#8CA6B3]">
+              <span className="mt-2 block whitespace-nowrap italic text-[#A9C5D0]">
                 Building Bigger Futures.
               </span>
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl leading-7 text-white/65">
+            <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#C4C0BA]">
               A great idea deserves the opportunity to grow. Evans Group
               connects innovative thinkers with financial investment and
               strategic partnerships.
@@ -333,7 +333,7 @@ export default function About() {
       <div className="flex min-h-[100svh] flex-col justify-between px-6 pb-0 pt-16 md:px-12 lg:hidden">
         <div>
           <Reveal className="mb-4 flex items-center justify-center gap-3.5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A9C5D0]/80">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A9C5D0]">
               About Evans Group
             </span>
           </Reveal>
@@ -343,12 +343,12 @@ export default function About() {
               <span className="block whitespace-nowrap">
                 Backing Bold Ideas.
               </span>
-              <span className="mt-1 block whitespace-nowrap italic text-[#8CA6B3]">
+              <span className="mt-1 block whitespace-nowrap italic text-[#A9C5D0]">
                 Building Bigger Futures.
               </span>
             </h2>
 
-            <p className="mx-auto mt-3 max-w-2xl leading-7 text-white/65">
+            <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#C4C0BA]">
               A great idea deserves the opportunity to grow. Evans Group
               connects innovative thinkers with financial investment and
               strategic partnerships.
