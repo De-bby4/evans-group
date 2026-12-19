@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import logo from "../assets/evanslogo.png";
 
 const links = [
   { name: "Home", href: "#home" },
@@ -36,9 +37,16 @@ export default function Navbar() {
 
         <a
           href="#home"
-          className="font-sans text-2xl font-extrabold tracking-tight text-white"
+          className="flex items-center gap-2.5 font-sans text-2xl font-extrabold tracking-tight text-white"
         >
-          EVANS <span className="text-[#A9C5D0]">GROUP.</span>
+          <img
+            src={logo}
+            alt="Evans Group logo"
+            className="h-10 w-auto object-contain"
+          />
+          <span>
+            EVANS <span className="text-[#A9C5D0]">GROUP.</span>
+          </span>
         </a>
 
         <div className="hidden items-center gap-9 lg:flex">

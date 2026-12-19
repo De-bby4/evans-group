@@ -11,15 +11,14 @@ const initialForm = {
   stage: "",
   supportType: "",
   funding: "",
-  deckLink: "",
   message: "",
 };
 
 const fieldStyle =
-  "w-full border-b border-[#38271F]/20 bg-transparent py-3 text-sm text-[#38271F] placeholder:text-[#8A7C71] outline-none transition-colors duration-200 focus:border-[#38271F]";
+  "w-full border-b border-[#38271F]/25 bg-transparent py-3 text-sm text-[#38271F] placeholder:text-[#8A7C71] outline-none transition-colors duration-200 focus:border-[#38271F]";
 
 const labelStyle =
-  "block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7796A3]";
+  "mb-1.5 block font-['Montserrat'] text-xs font-bold uppercase tracking-[0.12em] text-[#38271F] sm:text-sm";
 
 const contactItems = [
   {
@@ -42,12 +41,6 @@ const contactItems = [
   },
 ];
 
-function generateRefNumber() {
-  const year = new Date().getFullYear();
-  const code = Math.floor(1000 + Math.random() * 9000);
-  return `EG-${year}-${code}`;
-}
-
 function ReceivedSeal() {
   return (
     <div
@@ -65,75 +58,21 @@ function ReceivedSeal() {
           />
         </defs>
 
-        <circle
-          cx="70"
-          cy="70"
-          r="64"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeOpacity="0.8"
-        />
-        <circle
-          cx="70"
-          cy="70"
-          r="59"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.75"
-          strokeOpacity="0.35"
-        />
-        <circle
-          cx="70"
-          cy="70"
-          r="36"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.75"
-          strokeOpacity="0.35"
-        />
+        <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.8" />
+        <circle cx="70" cy="70" r="59" fill="none" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.35" />
+        <circle cx="70" cy="70" r="36" fill="none" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.35" />
 
-        <text
-          fill="currentColor"
-          fillOpacity="0.85"
-          fontSize="7.6"
-          fontWeight="600"
-          letterSpacing="2.4"
-          className="font-['Montserrat'] uppercase"
-        >
+        <text fill="currentColor" fillOpacity="0.85" fontSize="7.6" fontWeight="600" letterSpacing="2.4" className="font-['Montserrat'] uppercase">
           <textPath href="#eg-seal-ring" startOffset="0%">
             EVANS GROUP • INVEST • PARTNER • GROW •
           </textPath>
         </text>
 
-        <line
-          x1="44"
-          y1="59"
-          x2="96"
-          y2="59"
-          stroke="#7796A3"
-          strokeWidth="0.9"
-        />
-        <text
-          x="70"
-          y="73"
-          textAnchor="middle"
-          fill="currentColor"
-          fontSize="10"
-          fontWeight="700"
-          letterSpacing="2"
-          className="font-['Montserrat'] uppercase"
-        >
+        <line x1="44" y1="59" x2="96" y2="59" stroke="#7796A3" strokeWidth="0.9" />
+        <text x="70" y="73" textAnchor="middle" fill="currentColor" fontSize="10" fontWeight="700" letterSpacing="2" className="font-['Montserrat'] uppercase">
           RECEIVED
         </text>
-        <line
-          x1="44"
-          y1="80"
-          x2="96"
-          y2="80"
-          stroke="#7796A3"
-          strokeWidth="0.9"
-        />
+        <line x1="44" y1="80" x2="96" y2="80" stroke="#7796A3" strokeWidth="0.9" />
       </svg>
     </div>
   );
@@ -142,7 +81,6 @@ function ReceivedSeal() {
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
-  const [refNumber, setRefNumber] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
@@ -150,7 +88,6 @@ export default function Contact() {
     const { name, value } = e.target;
 
     if (name === "funding") {
-      // Keep digits only, then add thousands separators as the user types.
       const digitsOnly = value.replace(/\D/g, "");
       const formattedAmount = digitsOnly
         ? new Intl.NumberFormat("en-NG", { maximumFractionDigits: 0 }).format(
@@ -173,12 +110,8 @@ export default function Contact() {
     setIsSubmitting(true);
     setSubmitError("");
 
-    const newRef = generateRefNumber();
-
     const emailPayload = {
       ...form,
-      referenceNumber: newRef,
-      _subject: `New Proposal [${newRef}] — ${form.businessName}`,
       _replyto: form.email,
     };
 
@@ -210,7 +143,6 @@ export default function Contact() {
         );
       }
 
-      setRefNumber(newRef);
       setSubmitted(true);
     } catch (error) {
       setSubmitError(
@@ -223,7 +155,6 @@ export default function Contact() {
 
   const handleReset = () => {
     setForm(initialForm);
-    setRefNumber("");
     setSubmitted(false);
     setSubmitError("");
     setIsSubmitting(false);
@@ -249,7 +180,6 @@ export default function Contact() {
       `}</style>
 
       <div className="mx-auto max-w-[1400px] px-6 pb-20 pt-16 md:px-12 lg:px-20 lg:pb-28">
-        {/* Section Heading */}
         <Reveal className="mb-16 text-center lg:mb-20">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#A9C5D0]">
             Proposal Form
@@ -269,7 +199,6 @@ export default function Contact() {
         </Reveal>
 
         <div className="grid items-start gap-16 lg:grid-cols-12 lg:gap-20">
-          {/* ================= LEFT: EDITORIAL DIRECTORY ================= */}
           <Reveal className="lg:col-span-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A9C5D0]">
               Direct Enquiries
@@ -282,7 +211,6 @@ export default function Contact() {
               strategic partnerships, reach our team below.
             </p>
 
-            {/* Hairline-Separated Contact Rows */}
             <div className="mt-10 border-t border-white/15">
               {contactItems.map((item) => {
                 const Wrapper = item.href ? "a" : "div";
@@ -326,15 +254,13 @@ export default function Contact() {
             </p>
           </Reveal>
 
-          {/* ================= RIGHT: DOSSIER PROPOSAL PANEL ================= */}
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="border border-[#38271F]/20 border-t-[3px] border-t-[#38271F] bg-[#F6F3ED]">
-              {/* Document Header Strip */}
               <div className="flex items-center justify-between border-b border-[#38271F]/15 px-6 py-3.5 sm:px-10">
-                <span className="font-['Montserrat'] text-[10px] font-semibold uppercase tracking-[0.22em] text-[#38271F]/80">
+                <span className="font-['Montserrat'] text-xs font-bold uppercase tracking-[0.2em] text-[#38271F]">
                   Proposal Submission
                 </span>
-                <span className="font-['Montserrat'] text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7796A3]">
+                <span className="font-['Montserrat'] text-xs font-bold uppercase tracking-[0.2em] text-[#7796A3]">
                   Confidential
                 </span>
               </div>
@@ -343,10 +269,6 @@ export default function Contact() {
                 {submitted ? (
                   <div className="flex flex-col items-center py-10 text-center">
                     <ReceivedSeal />
-
-                    <span className="mb-3 font-['Montserrat'] text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7796A3]">
-                      Ref: {refNumber}
-                    </span>
 
                     <h3 className="font-['Montserrat'] text-2xl font-semibold text-[#38271F]">
                       Proposal Logged
@@ -368,9 +290,8 @@ export default function Contact() {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-7">
-                    {/* Full Name and Email */}
-                    <div className="grid gap-7 sm:grid-cols-2">
+                  <form onSubmit={handleSubmit} className="space-y-8">
+                    <div className="grid gap-8 sm:grid-cols-2">
                       <div>
                         <label htmlFor="name" className={labelStyle}>
                           Full Name *
@@ -404,8 +325,7 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    {/* Phone and Business Name */}
-                    <div className="grid gap-7 sm:grid-cols-2">
+                    <div className="grid gap-8 sm:grid-cols-2">
                       <div>
                         <label htmlFor="phone" className={labelStyle}>
                           Phone / WhatsApp *
@@ -439,8 +359,7 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    {/* Industry and Stage */}
-                    <div className="grid gap-7 sm:grid-cols-2">
+                    <div className="grid gap-8 sm:grid-cols-2">
                       <div>
                         <label htmlFor="industry" className={labelStyle}>
                           Industry *
@@ -459,36 +378,13 @@ export default function Contact() {
                             <option value="" disabled className="bg-[#F6F3ED]">
                               Select industry
                             </option>
-                            <option
-                              value="Agriculture"
-                              className="bg-[#F6F3ED]"
-                            >
-                              Agriculture
-                            </option>
-                            <option value="Technology" className="bg-[#F6F3ED]">
-                              Technology
-                            </option>
-                            <option
-                              value="Manufacturing"
-                              className="bg-[#F6F3ED]"
-                            >
-                              Manufacturing
-                            </option>
-                            <option value="Health" className="bg-[#F6F3ED]">
-                              Health
-                            </option>
-                            <option value="Education" className="bg-[#F6F3ED]">
-                              Education
-                            </option>
-                            <option
-                              value="Retail and Consumer"
-                              className="bg-[#F6F3ED]"
-                            >
-                              Retail and Consumer
-                            </option>
-                            <option value="Other" className="bg-[#F6F3ED]">
-                              Other
-                            </option>
+                            <option value="Agriculture" className="bg-[#F6F3ED]">Agriculture</option>
+                            <option value="Technology" className="bg-[#F6F3ED]">Technology</option>
+                            <option value="Manufacturing" className="bg-[#F6F3ED]">Manufacturing</option>
+                            <option value="Health" className="bg-[#F6F3ED]">Health</option>
+                            <option value="Education" className="bg-[#F6F3ED]">Education</option>
+                            <option value="Retail and Consumer" className="bg-[#F6F3ED]">Retail and Consumer</option>
+                            <option value="Other" className="bg-[#F6F3ED]">Other</option>
                           </select>
                           <ChevronDown
                             size={16}
@@ -512,27 +408,11 @@ export default function Contact() {
                               !form.stage ? "text-[#8A7C71]" : ""
                             }`}
                           >
-                            <option value="" disabled className="bg-[#F6F3ED]">
-                              Select stage
-                            </option>
-                            <option value="Concept" className="bg-[#F6F3ED]">
-                              Concept
-                            </option>
-                            <option value="Prototype" className="bg-[#F6F3ED]">
-                              Prototype
-                            </option>
-                            <option
-                              value="Early customers"
-                              className="bg-[#F6F3ED]"
-                            >
-                              Early Customers
-                            </option>
-                            <option
-                              value="Operating business"
-                              className="bg-[#F6F3ED]"
-                            >
-                              Operating Business
-                            </option>
+                            <option value="" disabled className="bg-[#F6F3ED]">Select stage</option>
+                            <option value="Concept" className="bg-[#F6F3ED]">Concept</option>
+                            <option value="Prototype" className="bg-[#F6F3ED]">Prototype</option>
+                            <option value="Early customers" className="bg-[#F6F3ED]">Early Customers</option>
+                            <option value="Operating business" className="bg-[#F6F3ED]">Operating Business</option>
                           </select>
                           <ChevronDown
                             size={16}
@@ -542,8 +422,7 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    {/* Support Needed and Estimated Funding */}
-                    <div className="grid gap-7 sm:grid-cols-2">
+                    <div className="grid gap-8 sm:grid-cols-2">
                       <div>
                         <label htmlFor="supportType" className={labelStyle}>
                           Support Needed *
@@ -559,24 +438,10 @@ export default function Contact() {
                               !form.supportType ? "text-[#8A7C71]" : ""
                             }`}
                           >
-                            <option value="" disabled className="bg-[#F6F3ED]">
-                              Select support type
-                            </option>
-                            <option
-                              value="Financial Investment"
-                              className="bg-[#F6F3ED]"
-                            >
-                              Financial Investment
-                            </option>
-                            <option
-                              value="Strategic Partnership"
-                              className="bg-[#F6F3ED]"
-                            >
-                              Strategic Partnership
-                            </option>
-                            <option value="Both" className="bg-[#F6F3ED]">
-                              Investment & Partnership
-                            </option>
+                            <option value="" disabled className="bg-[#F6F3ED]">Select support type</option>
+                            <option value="Financial Investment" className="bg-[#F6F3ED]">Financial Investment</option>
+                            <option value="Strategic Partnership" className="bg-[#F6F3ED]">Strategic Partnership</option>
+                            <option value="Both" className="bg-[#F6F3ED]">Investment & Partnership</option>
                           </select>
                           <ChevronDown
                             size={16}
@@ -609,50 +474,40 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    {/* Pitch Deck / Website Link */}
-                    <div>
-                      <label htmlFor="deckLink" className={labelStyle}>
-                        Pitch Deck or Website (Optional)
-                      </label>
-                      <input
-                        id="deckLink"
-                        type="url"
-                        name="deckLink"
-                        placeholder="https://"
-                        value={form.deckLink}
-                        onChange={handleChange}
-                        className={fieldStyle}
-                      />
-                    </div>
-
+                    {/* Highlighted Idea Description */}
                     {/* Business Description */}
-                    <div>
-                      <label htmlFor="message" className={labelStyle}>
-                        Proposal Summary *
+                    <div className="border-t-2 border-[#38271F]/30 pt-7">
+                      <label
+                        htmlFor="message"
+                        className="block font-['Montserrat'] text-xl font-bold text-[#38271F] sm:text-2xl"
+                      >
+                        Explain Your Idea *
                       </label>
+
+                      <p className="mt-3 max-w-xl text-sm font-medium leading-7 text-[#38271F]/75">
+                        Tell us what inspired your idea, the problem it aims to solve,
+                        and what you envision it becoming in the future. Give us a clear
+                        picture of your vision.
+                      </p>
+
                       <textarea
                         id="message"
                         name="message"
-                        placeholder="Describe your idea, the problem it solves, and your traction so far..."
+                        placeholder="Start telling us about your idea..."
                         value={form.message}
                         onChange={handleChange}
                         required
-                        rows={4}
-                        className={`${fieldStyle} resize-none`}
+                        rows={8}
+                        className="mt-5 w-full resize-y border-2 border-[#38271F]/25 bg-white/60 p-5 text-sm leading-7 text-[#38271F] placeholder:text-[#8A7C71] outline-none transition-colors duration-200 focus:border-[#7796A3]"
                       />
                     </div>
 
-                    {/* Submission Error */}
                     {submitError && (
-                      <p
-                        role="alert"
-                        className="text-sm leading-6 text-red-700"
-                      >
+                      <p role="alert" className="text-sm leading-6 text-red-700">
                         {submitError}
                       </p>
                     )}
 
-                    {/* Submit Button */}
                     <div className="flex justify-end pt-2">
                       <button
                         type="submit"

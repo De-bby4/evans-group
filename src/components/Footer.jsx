@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
+import logo from "../assets/evanslogo.png";
 
 const footerLinks = [
   { name: "Home", href: "#home" },
@@ -15,8 +16,15 @@ export default function Footer() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-12 border-b border-white/20 pb-12 md:grid-cols-2 lg:grid-cols-3">
           <Reveal>
-            <a href="#home" className="font-serif text-3xl font-bold">
-              EVANS <span className="text-[#A9C5D0]">GROUP.</span>
+            <a href="#home" className="flex items-center gap-3 font-serif text-3xl font-bold">
+              <img
+                src={logo}
+                alt="Evans Group logo"
+                className="h-11 w-auto object-contain"
+              />
+              <span>
+                EVANS <span className="text-[#A9C5D0]">GROUP.</span>
+              </span>
             </a>
 
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/75">
