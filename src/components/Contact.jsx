@@ -30,14 +30,14 @@ const contactItems = [
   {
     index: "02",
     label: "Telephone",
-    value: "+234 901 492 3301",
-    href: "tel:+2349014923301",
+    value: "+234 707 996 6470",
+    href: "tel:+2347079966470",
   },
   {
     index: "03",
     label: "WhatsApp",
-    value: "+234 901 492 3301",
-    href: "https://wa.me/2349014923301",
+    value: "+234 707 996 6470",
+    href: "https://wa.me/2347079966470",
   },
 ];
 
